@@ -1,25 +1,19 @@
 class Solution {
 public:
     void setZeroes(vector<vector<int>>& matrix) {
-        
-        int m=matrix.size();
-        int n=matrix[0].size();
+        int n = matrix.size();
+        int m = matrix[0].size();
+        vector<vector<int>> temp = matrix;
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
 
-    vector<int> row(m,0);
-    vector<int> column(n,0);
-        for(int i=0;i<m;i++){
-            for(int j=0;j<n;j++){
-                if(matrix[i][j]==0){
-                    row[i]=1;
-                    column[j]=1;
-                }
-                
-            }
-        }
-        for(int i=0;i<m;i++){
-            for(int j=0;j<n;j++){
-                if(row[i]==1 || column[j]==1){
-                    matrix[i][j]=0;
+                if (temp[i][j] == 0) {
+                    for (int x = 0; x < m; x++) {
+                        matrix[i][x] = 0;
+                    }
+                    for (int x = 0; x < n; x++) {
+                        matrix[x][j] = 0;
+                    }
                 }
             }
         }
